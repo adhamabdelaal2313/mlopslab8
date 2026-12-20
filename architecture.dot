@@ -1,0 +1,17 @@
+digraph study {
+  graph [rankdir=LR,bgcolor=white,pad=0.25];
+  node [shape=box,style=rounded,fontname="DejaVu Sans"];
+  edge [fontname="DejaVu Sans",fontsize=10];
+  start [label="Start",shape=oval];
+  sup [label="Supervisor\nroutes on approval",color="#244d91"];
+  plan [label="Planner specialist\nallocates study time"];
+  review [label="Reviewer specialist\nchecks plan and sets feedback"];
+  end [label="Approved plan",shape=oval];
+  memory [label="InMemorySaver\nthread-scoped checkpoints",shape=cylinder];
+  start -> sup;
+  sup -> plan [label="draft or revise"];
+  plan -> review;
+  review -> sup [label="approval or feedback",constraint=false];
+  sup -> end [label="approved"];
+  memory -> sup [dir=none,style=dashed,label="graph state",constraint=false];
+}
